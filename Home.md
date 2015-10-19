@@ -7,7 +7,7 @@ The Store can operate as an independent application or within the OZONE Widget F
 
 #Resources
 ##Getting Started
-[Build Instructions](https://github.com/ozoneplatform/omp-marketplace/wiki/Marketplace-Build-Instructions)
+[Build Instructions](https://github.com/ozoneplatform/omp-marketplace/wiki/Marketplace-Build-Instructions)<br>
 The Build Instructions describe the installation and build base for the project.
 
 [Release Notes](https://github.com/ozoneplatform/owf-omp-docs/blob/master/OZONE%20Guides/OZONE%20Release%20Notes.pdf)
