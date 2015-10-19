@@ -28,7 +28,7 @@ The [Configuration Guide](https://github.com/ozoneplatform/owf-omp-docs/blob/mas
 The Configuration Guide explains installation, database information, upgrade instructions and configuration instructions including basic session timeouts, notifications, ElasticSearch, logging and scheduled imports.
 
 ##Contact Information and Community Support FAQs
-[OWF Community Support Team](https://github.com/ozoneplatform/owf/wiki/Support-Guidance)
+[OZONE Community Support Team](https://github.com/ozoneplatform/owf/wiki/Support-Guidance)
 
 
 
