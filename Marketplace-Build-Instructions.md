@@ -1,5 +1,5 @@
-#DRAFT Build Instructions
-
+#****DRAFT Build Instructions*** 
+****THESE INSTRUCTIONS ARE INCORRECT. THEY ARE A DIRECT COPY OF THE OWF BUILD INSTRUCTIONS. THEY WILL BE UPDATED SOON.****
 
 ##Objectives
 This document will describe how to build the following projects:
