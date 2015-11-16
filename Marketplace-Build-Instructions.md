@@ -4,7 +4,6 @@
 This document will describe how to build the following projects:
 
 * **Marketplace Server**--A local copy of the bundled (`marketplace.war` + Tomcat) ZIP file.
-* **OZONE Security JAR**--A new version of the `ozone-security` JAR file. 
 
 ##Requirements
 This document is targeted to widget developers and assumes a basic familiarity with the target development environment, be it Microsoft Windows or Linux.  Before building, there are several tools that must be installed by the developer.  The following sections list the tools, the version requirements for recent Marketplace releases and nominal configuration elements. Instructions provided below assume a Microsoft Windows development environment for illustrative purposes only.   
