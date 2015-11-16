@@ -15,8 +15,8 @@ Marketplace Development requires the use of the Java Development Kit (JDK), Apac
 
 ####Table: OMP Development Tools and Version Numbers
 
-| Application  	| JDK	|ANT	| Ant Contrib	| Grails| Ruby	|Compass	|SASS*	| Groovy										| Node.js |	
-| -------------	| ------|-------|---------------| ------| ----- |---------	|-------|-----------									|	
+| Application  	| JDK	|ANT	| Ant Contrib	| Grails| Ruby	|Compass	|SASS*	| Groovy | Node.js |	
+| -------------	| ------|-------|---------------| ------| ----- |---------	|-------|-----------									| ------------- |	
 | OMP 7.17.0	|1.8	|1.8.4	| -	 	|2.4.2	|1.9.2	|0.11.7		|3.1.3	|2.3.3 (included with Grails)	| 5.0.0 |
 | OMP 7.16.0	|1.7	|1.8.4	| 1.0b3	 	|2.3.7	|1.9.2	|0.11.7		|3.1.3	|2.1.9 (included with Grails) | 5.0.0 |
 
