@@ -1,31 +1,27 @@
-#****DRAFT Build Instructions*** 
-****THESE INSTRUCTIONS ARE INCORRECT. THEY ARE A DIRECT COPY OF THE OWF BUILD INSTRUCTIONS. THEY WILL BE UPDATED SOON.****
+#***DRAFT Build Instructions*** 
 
 ##Objectives
 This document will describe how to build the following projects:
 
-* **OWF Server**--A local copy of the bundled (`owf-server.war` + `cas-server.war` + `owf-samples` + Tomcat) ZIP file as well as the release version.
+* **Marketplace Server**--A local copy of the bundled (`marketplace.war` + Tomcat) ZIP file.
 * **OZONE Security JAR**--A new version of the `ozone-security` JAR file. 
 
 ##Requirements
-This document is targeted to widget developers and assumes a basic familiarity with the target development environment, be it Microsoft Windows or Linux. Before any of the build tasks can run, the developer must install Ant 1.7.1, Ant Contrib 1.0b3 and Grails 1.3.7. The following sections list the tools, the version requirements for recent OWF releases and nominal configuration elements. Instructions provided below assume a Microsoft Windows development environment for illustrative purposes only.   
+This document is targeted to widget developers and assumes a basic familiarity with the target development environment, be it Microsoft Windows or Linux.  Before building, there are several tools that must be installed by the developer.  The following sections list the tools, the version requirements for recent Marketplace releases and nominal configuration elements. Instructions provided below assume a Microsoft Windows development environment for illustrative purposes only.   
 
 ##Download and Install Applications
-OWF Development requires the use of the Java Development Kit (JDK), Apache Ant, Apache Ant Contrib, Ruby, RubyGems, Sass and Compass, as well as Groovy. The following table lists the versions of each tool required by the last few releases of OWF and the Store.
+Marketplace Development requires the use of the Java Development Kit (JDK), Apache Ant, Apache Ant Contrib, Ruby, RubyGems, Sass and Compass, Node.js, and Grails. The following table lists the versions of each tool required by the last few releases of Marketplace.
 
-*The term Store and Marketplace can be used interchangeably.*
+*The terms Store, Marketplace, OZONE Marketplace, and OMP can be used interchangeably.*
 
-####Table: OWF Development Tools and Version Numbers
+####Table: OMP Development Tools and Version Numbers
 
-| Application  	| JDK	|ANT	| Ant Contrib	| Grails| Ruby	|Compass	|SASS*	| Groovy										|	
+| Application  	| JDK	|ANT	| Ant Contrib	| Grails| Ruby	|Compass	|SASS*	| Groovy										| Node.js |	
 | -------------	| ------|-------|---------------| ------| ----- |---------	|-------|-----------									|	
-| OWF 7.17.0	|1.8	|1.8.4	| 		-	 	|2.4.0	|1.9.2	|0.11.7		|3.1.3	|2.3.0 (included with Grails) (1.8.8 for OWF)	|
-| OWF 7.16.0	|1.7	|1.8.4	| 	1.0b3	 	|2.3.7	|1.9.2	|0.11.7		|3.1.3	|2.1.9 (included with Grails) (1.8.8 for OWF)	|
-| OWF 7 		|1.6	|1.8.3	| 	1.0b3	 	|1.3.7	|1.9.2	|0.11.3		|3.1.3	|1.8.8 											|
-| OWF 6 		|1.6	|1.8	| 	1.0b3	 	|1.3.7	|1.9.2	|0.11.3		|3.1.3	|1.8.8 											|
-| OWF 5 		|1.6	|1.8	| 		-	 	|1.3.7	|1.8.7	|0.11.3		|3.1.3	| 		-	 									|			
-| OWF 4 		|1.6	|1.7	| 		-	 	|1.3.7	|1.8.7	|0.11.3		|3.1.3	| 		-	 									|								
-Obtain installation media and instructions for the various operating systems from the primary websites for each tool or trusted download source. The default locations are provided below. Also, install the tools in the order listed below. Once all tools have been installed, the following sections will describe how to configure the environment.
+| OMP 7.17.0	|1.8	|1.8.4	| -	 	|2.4.2	|1.9.2	|0.11.7		|3.1.3	|2.3.3 (included with Grails)	| 5.0.0 |
+| OMP 7.16.0	|1.7	|1.8.4	| 1.0b3	 	|2.3.7	|1.9.2	|0.11.7		|3.1.3	|2.1.9 (included with Grails) | 5.0.0 |
+
+Obtain installation media and instructions from the primary websites or trusted download source for each tool. The default locations are provided below. Also, install the tools in the order listed below. Once all tools have been installed, the following sections will describe how to configure the environment.
 
 ####Table: Tool Provider Websites
 | Application  	| Location															|
@@ -35,6 +31,7 @@ Obtain installation media and instructions for the various operating systems fro
 | Grails		|http://www.grails.org/												|
 | Groovy		|http://groovy.codehaus.org/										|
 | Ruby			|http://www.ruby-lang.org/en/										|
+| Node                  | https://nodejs.org |
 
 ###Setting Environment Variables
 The build environment uses Apache Ant for most tasks. For Ant to run properly, it should discover the locations of the other supporting tools. This is accomplished by setting appropriate environment variables describing the install directory of each tool. On Windows 7, the following steps will set the ANT_HOME variable, assuming an install location of C:\Apache_Ant\apache-ant-1.8.3.
@@ -110,14 +107,14 @@ If a different version is running or a Sass error appears (e.g., "no such file t
         C:\Users\myusername>
 
 ###Verify Tool Installation
-To verify the installation and version of the tools, use the version command for each tool in the Command Prompt Window. Example commands and output for an OWF environment follow:
+To verify the installation and version of the tools, use the version command for each tool in the Command Prompt Window. Example commands and output follow:
 
 1. Enter `java -version`
 
         C:\Users\myusername>java –version
-        java version "1.6.0_32-ea"
-        Java(TM) SE Runtime Environment (build 1.6.0_32-ea-b03)
-        Java HotSpot(TM) 64-Bit Server VM (build 20.7-b02, mixed mode)
+        java version "1.8.0_60"
+        Java(TM) SE Runtime Environment (build 1.8.0_60-b27)
+        Java HotSpot(TM) 64-Bit Server VM (build 25.60-b23, mixed mode)
 
 2. Enter `ant -version`
 
@@ -127,9 +124,7 @@ To verify the installation and version of the tools, use the version command for
 3. Enter `grails -version`
 
         C:\Users\myusername>grails -version
-        Welcome to Grails 2.3.7 - http://grails.org/
-        Licensed under Apache Standard License 2.0
-        Grails home is set to: C:\Grails\grails-2.3.7
+        Grails version: 2.4.2
 
 4. Enter `groovy -version`
 
@@ -170,7 +165,7 @@ To build the bundle, type the following on the command line and press Enter:
 
 `C:\owf-server>ant bundle` 
 
-The bundle task will do a clean and build of the server code (retrieving any dependencies), run the server tests (both unit and integration) and then build the zipped bundle. The results of the build are written to the staging directory within the server directory. The staging directory of a successful build should contain the zipped bundle, as well as the unzipped contents of the bundle. The latter is provided as a convenience to test the bundle by running the `start.bat` (or `start.sh` on Linux systems) in the `staging/apache-tomcat-x.x.x` directory. This will start the Tomcat server which is initially configured to load the Ozone server and the CAS server WAR files.
+The bundle task will do a clean and build of the server code (retrieving any dependencies), run the server tests (both unit and integration) and then build the zipped bundle. The results of the build are written to the staging directory within the server directory. The staging directory of a successful build should contain the zipped bundle, as well as the unzipped contents of the bundle. The latter is provided as a convenience to test the bundle by running the `start.bat` (or `start.sh` on Linux systems) in the `staging/apache-tomcat` directory. This will start the Tomcat server which is initially configured to load the OMP war file.
 
 ### Additional Build Command Line Options
 When running the build, use any (or all) the following command line parameters:
@@ -178,11 +173,7 @@ When running the build, use any (or all) the following command line parameters:
 
 
 - `-logfile build.log` – This will redirect the output of the build to the specified log file. This can be useful when there are problems with the build because the output is often too verbose to be completely captured by the Command Prompt window.
-- `-Dno-test=true` – This will prevent the grails unit and integration tests from running. Often, they’ve already run. Using this option will speed up the build.
-- `-Dno-jsdoc=true` – This will prevent the generation of the JavaScript documentation. Generating the documentation is time consuming and slows the build progress.
-- `-Dgroovy_all` – This property can be used to manually set the location of `groovy-all.jar`. This property needs to be set correctly when building to the `GROOVY_HOME` environment variable. The purpose of this property is to allow building on systems where Groovy was installed in such a way that the `GROOVY_HOME` variable is not set, such as Linux systems that installed Groovy using a centralized package manager.  See below for an example: 
-
-`ant bundle -Dgroovy_all=/usr/share/java/groovy-all.jar`
+- `-Dno-test=true` – This skip the running of the grails unit and integration tests. Often, they’ve already run. Using this option will speed up the build.
 
 ###Building Offline
 *Note: Previous offline build instructions based on downloading an Ivy repository via SVN are deprecated. While those steps may work with older versions of the product, the SVN-based repo is no longer updated and will not contain all of the required libraries for building current Ozone products.*
@@ -198,25 +189,9 @@ It is possible to build the product without an external network connection by co
 7. Build the project, following the normal steps.
 
 ###Troubleshooting
-**Grails Plug-in Dependencies**
-
-- Grails plug-ins used by the application have their own dependencies. In some cases, these are not required for the base application; e.g. In Alpha/Beta releases these may be experimental or partially built-out capabilities. In a plug-in causing issues, it may be removed by:
-
- - Modifying the `root/application.properties` file and commenting out the line beginning with `plugins.[pluginName]`.
-
- - Moving the [root]`/plugins/[pluginName]` directory out of the project.
-
-*Note: Other references to the plug-in may exist in places and this procedure may be insufficient to avoid all possible errors.*
-
-- Testing Grails compilation outside of the Ant script can be useful for diagnosing Grails-level configuration issues without executing all other aspects of the build process. To do this, run the following from a Command Prompt Window:`grails compile -DOFFLINE_REPO= c:/path/to/ivy-repo/no-namespace`.
-
-If the following build failure occurs,  ensure that `GROOVY_HOME` is set in your environment:
-
-    c:\Development\GitFlip\owfBuildTest\build.xml:227: The following error occurred while executing this line:
-    c:\Development\GitFlip\owfBuildTest\tools\TestDbConversion\build.xml:23:      c:\Development\GitFlip\owfBuildTest\tools\TestDbConversion\${env.GROOVY_HOME}\embeddable not found.
 
 ####Supporting Multiple Versions of SASS and Compass Ruby Gems
-Building OWF 7 requires installing an older version of SASS and Compass Ruby Gems. Developers may run into an issue if their systems ever require the latest versions of these programs. For example, systems that have installed an older version of SASS and Compass Ruby Gems can build OWF but cannot run other applications with different environment requirements. Likewise, systems installed with the latest version of SASS and Compass Ruby Gems cannot build OWF 7. Ruby Gems does not support a method for choosing a specific Ruby Gems version to run when multiple versions are installed on a system. Therefore, this section explains how to select a Gem repository using the `GEM_HOME` and `GEM_PATH` environment variables: 
+Building OMP 7 requires installing an older version of SASS and Compass Ruby Gems. Developers may run into an issue if their systems ever require the latest versions of these programs. For example, systems that have installed an older version of SASS and Compass Ruby Gems can build OMP but cannot run other applications with different environment requirements. Likewise, systems installed with the latest version of SASS and Compass Ruby Gems cannot build OWF 7. Ruby Gems does not support a method for choosing a specific Ruby Gems version to run when multiple versions are installed on a system. Therefore, this section explains how to select a Gem repository using the `GEM_HOME` and `GEM_PATH` environment variables.  This explanationis written for a Windows environment, but a similar solution could be created for Linux: 
 
 1. Create the following command script and name it `UseOwf7Gems.cmd`:
 
@@ -244,58 +219,3 @@ To switch to the default Gems repository, clear the `GEM_HOME` and `GEM_PATH` en
 
     SET GEM_HOME=
     SET GEM_PATH=
-
-##Ozone Security Jar
-If a new release of the security JAR file is needed, take the following steps:
-
-1. Go to the JAR's project directory (...`\commons\ozone-security) and edit the `build.properties` file, incrementing the JAR's version number.
-2. From the project's command line, run the following two commands: 
-
-        C:\commons\ozone-security>ant init-build -f owf-build.xml
-        C:\commons\ozone-security>ant pre-release -f owf-build.xml
-
-    Because the security project gets distributed with a project ZIP file, the normal `build.xml` is only used to build the JAR file. Use the `owf-build.xml` file to build new release versions of the JAR files. The ‘pre-release’ target does a full build of the project and then publishes the project’s artifact(s) to the local pre-release repo (`.ivy2/local`).
-
-3. To test the pre-release version of the JAR, go to the directory of the OWF or Store server project and edit the server `application.properties` file to update the version number of the dependency (`owf.security.rev` and `mp.security.rev` in the OWF and Marketplace projects, respectively).
-4. Build the server bundle (Ant bundle). Go to the `staging/apache-tomcat-X.X.X/webapps/<server>.war`. Navigate the server WAR file and go to the `WEB-INF/libs` directory and verify that the new version of the security JAR is there. It is best to test the server app as well.
-5. If there are problems with the new security JAR, make necessary modifications and repeat steps 2 through 4.
-6. Once satisfied with the new JAR, go to the command line and run the release target.
-
-        C:\commons\ozone-security>ant release -f owf-build.xml
-
-*Note: A Subversion 1.6 client must be used. Currently the JARS that Ant’s Subversion tasks use do not work with code that has been checked out with a 1.7 Subversion client. If a 1.6 client is not used, a vague exception will be thrown inside the Ant SVN tasks.*
-
-##CAS Server WAR
-To make a new release of the CAS server WAR file, do the following:
-
-1. Go the CAS server project directory and edit the `build.properties` file; increment the version number (`cas.server.rev`).
-2. From the project’s command line, run the following two commands:
-
-        C:\ozone\cas-server>ant init-build 
-        C:\ozone\cas-server>ant pre-release
-    The ‘pre-release’ target does a full build of the CAS server project and then publishes the project’s artifact(s) to the local pre-release repo (`.ivy2/local`).
-3. To test the pre-release version of the WAR, go to the directory of a server project that uses this dependency (in this case `owf-server`) and edit the server `application.properties` file to update the version number of the CAS server (`cas.server.rev`).
-4. Build the server bundle (ant bundle). Go to the `staging/apache-tomcat-X.X.X/webapps` directory. It should contain the CAS server WAR file. The file name should include the new CAS server version. Test the changes by running the server application.
-5. If there are problems with the new WAR, make edits and repeat steps 2 through 4.
-6. Once satisfied with the new JAR, go to the command line and run the release target:
-7. 
-        C:\ozone\cas-server>ant release
-
-##Tomcat-OWF-Custom
-
-To make a new release of the tomcat-owf-custom.zip file:
-
-1. Go the Tomcat server project directory and edit the `build.properties` file, incrementing the version number (`tomcat.custom.version`).
-2. From the project’s command line, run the following two commands:
-
-        C:\ozone\tomcat-owf-custom>ant init-build 
-        C:\ozone\tomcat-owf-custom>ant pre-release 
-    The ‘pre-release’ target does a full build of the `tomcat-owf-custom` ZIP file and then publishes it to the *local* pre-release repo (`.ivy2/local`).
-3. To test the pre-release version of the ZIP file, go to the directory of the server project that uses this dependency (in this case `owf-server`) and edit the project’s `application.properties` file to update the version number of the CAS server (`tomcat.custom.rev`).
-4. Build the server bundle (ant bundle). Go to the `staging/apache-tomcat-X.X.X` directory and verify that the new Tomcat changes are present.
-5. If there are problems with the new Tomcat, make edits and repeat steps 2 through 4.
-6. Once satisfied with the new Tomcat, go to the command line and run the release target:
-
-        C:\ozone\tomcat-owf-custom>ant release
-
-
