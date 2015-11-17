@@ -28,7 +28,6 @@ Obtain installation media and instructions from the primary websites or trusted 
 | JDK			|http://www.oracle.com/technetwork/java/javase/downloads/index.html	|
 | ANT			|http://ant.apache.org/					|
 | Grails		|http://www.grails.org/												|
-| Groovy		|http://groovy.codehaus.org/										|
 | Ruby			|http://cache.ruby-lang.org/pub/ruby/									|
 | Node                  | https://nodejs.org |
 
