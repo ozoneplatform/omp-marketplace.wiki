@@ -29,7 +29,7 @@ Obtain installation media and instructions from the primary websites or trusted 
 | ANT			|http://ant.apache.org/					|
 | Grails		|http://www.grails.org/												|
 | Groovy		|http://groovy.codehaus.org/										|
-| Ruby			|http://www.ruby-lang.org/en/										|
+| Ruby			|http://cache.ruby-lang.org/pub/ruby/									|
 | Node                  | https://nodejs.org |
 
 ###Setting Environment Variables
