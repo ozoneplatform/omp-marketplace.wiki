@@ -17,8 +17,8 @@ Marketplace Development requires the use of the Java Development Kit (JDK), Apac
 
 | Application  	| JDK	|ANT	| Ant Contrib	| Grails| Ruby	|Compass	|SASS*	| Groovy | Node.js |	
 | -------------	| ------|-------|---------------| ------| ----- |---------	|-------|-----------									| ------------- |	
-| OMP 7.17.0	|1.8	|1.8.4	| -	 	|2.4.2	|1.9.2	|0.11.7		|3.1.3	|2.3.3 (included with Grails)	| 5.0.0 |
-| OMP 7.16.0	|1.7	|1.8.4	| 1.0b3	 	|2.3.7	|1.9.2	|0.11.7		|3.1.3	|2.1.9 (included with Grails) | 5.0.0 |
+| OMP 7.17.0	|1.8	|1.8.4	| -	 	|2.4.2	|1.9.2	|0.11.7		|3.1.3	|2.3.3 (included with Grails)	| 4.2.2 |
+| OMP 7.16.0	|1.7	|1.8.4	| 1.0b3	 	|2.3.7	|1.9.2	|0.11.7		|3.1.3	|2.1.9 (included with Grails) | 4.2.2 |
 
 Obtain installation media and instructions from the primary websites or trusted download source for each tool. The default locations are provided below. Also, install the tools in the order listed below. Once all tools have been installed, the following sections will describe how to configure the environment.
 
