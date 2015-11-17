@@ -28,7 +28,7 @@ Obtain installation media and instructions from the primary websites or trusted 
 | JDK			|http://www.oracle.com/technetwork/java/javase/downloads/index.html	|
 | ANT			|http://ant.apache.org/					|
 | Grails		|http://www.grails.org/												|
-| Ruby			|http://cache.ruby-lang.org/pub/ruby/									|
+| Ruby			|https://www.ruby-lang.org/en/downloads/									|
 | Node                  | https://nodejs.org |
 
 ###Setting Environment Variables
