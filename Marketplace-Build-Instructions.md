@@ -124,11 +124,6 @@ To verify the installation and version of the tools, use the version command for
         C:\Users\myusername>grails -version
         Grails version: 2.4.2
 
-4. Enter `groovy -version`
-
-        C:\Users\myusername>groovy –version 
-        Groovy Version: 1.8.8 JVM: 1.6.0_32
-
 5. Enter `ruby -v`
 
         C:\Users\myusername>ruby –v
