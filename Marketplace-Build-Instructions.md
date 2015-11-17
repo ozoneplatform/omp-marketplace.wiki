@@ -42,7 +42,7 @@ The build environment uses Apache Ant for most tasks. For Ant to run properly, i
 4. Create/Edit a variable named `ANT_HOME`. Set its value to `C:\Apache_Ant\apache-ant-1.8.3`. Save the new variable. On your system, the value should be the location where Ant was actually installed.
 5. Create/Edit the Path variable. If the Path variable already contains the value `%ANT_HOME%/bin`, click Cancel. If the Path doesn’t contain the variable, append `;%ANT_HOME%/bin` to the end of the Path variable. Click OK until the system properties dialog is closed.
 
-This method should be repeated to set the **JAVA_HOME, ANT_HOME, GRAILS_HOME, GROOVY_HOME and RUBY_HOME** environment variables for each of their installation folders, respectively.
+This method should be repeated to set the **JAVA_HOME, ANT_HOME, GRAILS_HOME, and RUBY_HOME** environment variables for each of their installation folders, respectively.
 
 ###Configuring Ruby Gems (SASS and Compass)
 Configuring the required Ruby gems cannot happen until you set the environmental variables (described above). 
